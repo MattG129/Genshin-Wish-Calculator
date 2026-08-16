@@ -33,7 +33,7 @@ let Patch = 50; // Using ints to make things easier.
 let PatchDiff = 0; // This will track how many patches are between the current patch and any subsequent patches.
 let PatchStartDate = v5StartDate;
 let CurrentBannerVal;
-while (BannerInfo.length < 50) {
+while (PatchDiff < 25) {
     for (let Phase = 1; Phase <= 2; Phase++) {
         let BannerEndDate = DateAdd(PatchStartDate, 21*Phase);
 
