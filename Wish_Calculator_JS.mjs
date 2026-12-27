@@ -337,13 +337,13 @@ function NumericWishCalculations(WishConfig) {
                 let WishItemsWon;
                 switch (WishConfig.EnabledWishPlanArray[i].WishPlanType) {
                     case BannerTypes.Character.value:
-                        WishItemsWon = CharacterWishSim(WishConfig, WishConfig.EnabledWishPlanArray[i].WishPlanGoal, WishGroupMaxWishes);
+                        WishItemsWon = CharacterWishSim(WishConfig, WishConfig.EnabledWishPlanArray[i], WishGroupMaxWishes);
                         break;
                     case BannerTypes.Weapon.value: 
                         WishItemsWon = WeaponWishSim(WishConfig, WishConfig.EnabledWishPlanArray[i].WishPlanGoal, WishGroupMaxWishes);
                         break;
                     case BannerTypes.ChronicledWish.value: 
-                        WishItemsWon = ChronicledWishSim(WishConfig, WishConfig.EnabledWishPlanArray[i].WishPlanGoal, WishGroupMaxWishes);
+                        WishItemsWon = ChronicledWishSim(WishConfig, WishConfig.EnabledWishPlanArray[i], WishGroupMaxWishes);
                         break;
                 };
 
@@ -376,10 +376,10 @@ function NumericWishCalculations(WishConfig) {
     });
 };
 
-function CharacterWishSim(WishConfig, CharacterGoal, MaxWishes) {
+function CharacterWishSim(WishConfig, WishPlanRow, MaxWishes) {
     let Characters = 0;
 
-    if (Characters >= CharacterGoal) {
+    if (Characters >= WishPlanRow.WishPlanGoal) {
         return true;
     };
 
@@ -406,10 +406,14 @@ function CharacterWishSim(WishConfig, CharacterGoal, MaxWishes) {
                     CapturingRadiancePity = 0;
                 };
 
+                if (WishConfig.UsingStarglitter && WishPlanRow.WishPlanOwned) {
+                    Wishes -= 2;
+                };
+
                 Characters++;
                 EventCharacterGuarantee = 0;
 
-                if (Characters >= CharacterGoal) {
+                if (Characters >= WishPlanRow.WishPlanGoal) {
                     return true;
                 };
             }
@@ -419,7 +423,7 @@ function CharacterWishSim(WishConfig, CharacterGoal, MaxWishes) {
                 CapturingRadiancePity++;
 
                 /* You get 10 starglitter when pulling a five-star character you already own.
-                After the 7th copy, you'll get 25 starglitter instead. */                        
+                After the 7th copy, you'll get 25 starglitter instead. */
                 if (WishConfig.UsingStarglitter && (LostCharacter5050s > WishConfig.MissingStandardFiveStarCharacters)){
                     if (Math.random() < WishConfig.C6FiveStars/StandardFiveStarCharacters) {
                         Wishes -= 5
@@ -496,10 +500,10 @@ function WeaponWishSim(WishConfig, WeaponGoal, MaxWishes) {
     return false;
 };
 
-function ChronicledWishSim(WishConfig, ChronicledGoal, MaxWishes) {
+function ChronicledWishSim(WishConfig, WishPlanRow, MaxWishes) {
     let ChronicledItems = 0;
 
-    if (ChronicledItems >= ChronicledGoal) {
+    if (ChronicledItems >= WishPlanRow.WishPlanGoal) {
         return true;
     };
 
@@ -515,7 +519,6 @@ function ChronicledWishSim(WishConfig, ChronicledGoal, MaxWishes) {
             ChronicledRate += BannerTypes.ChronicledWish.SoftPityIncrement;
         };
 
-
         if (FiveStarChance > NonFiveStarChance) {
             ChronicledRate = BannerTypes.ChronicledWish.BaseFiveStarRate;
             ChronicledPity = 0;
@@ -524,7 +527,11 @@ function ChronicledWishSim(WishConfig, ChronicledGoal, MaxWishes) {
                 ChronicledItems++;
                 ChronicledFatePoints = 0;
 
-                if (ChronicledItems >= ChronicledGoal) {
+                if (WishConfig.UsingStarglitter && WishPlanRow.WishPlanOwned) {
+                    Wishes -= 2;
+                };
+
+                if (ChronicledItems >= WishPlanRow.WishPlanGoal) {
                     return true;
                 };
             }

@@ -407,7 +407,7 @@
                                     <th style="width: 15%; min-width: 155px;">
                                         Banner Type
                                     </th>
-                                    <th style="width: 30%; min-width: 125px;">
+                                    <th style="width: 25%; min-width: 125px;">
                                         Wishing End Date
                                         <a data-toggle="tooltip"
                                             title="Dates are in American server time. The calculator currently assumes that banners end at 12:00 AM (0:00) on the banner end date."
@@ -417,6 +417,9 @@
                                     </th>
                                     <th style="width: 10%; min-width: 80px;">
                                         Copies
+                                    </th>
+                                    <th style="width: 5%;">
+                                        Owned <!-- TODO: Add tooltip. -->
                                     </th>
                                     <th style="width: 5%;">
                                         Enabled
@@ -467,6 +470,11 @@
                                         `<center>`+
                                             `<input type="number" class="WishPlanGoal form-control" data-parsley-trigger="input" data-parsley-required="true" data-parsley-min="1" min="1" Value="1">`+
                                         `</center>`+
+                                    `</td>`+
+                                    `<td class="td-label">`+
+                                        `<label class="td-label">`+
+                                            `<input type="checkbox" class="WishPlanOwned form-check-input align-middle">`+
+                                        `</label>`+
                                     `</td>`+
                                     `<td class="td-label">`+
                                         `<label class="td-label">`+
@@ -943,6 +951,7 @@
                         WishPlanType:      Number($(this).find('td .WishPlanType').val()),
                         WishPlanBannerEnd: Number($(this).find('td .WishPlanBannerEnd').val()),
                         WishPlanGoal:      Number($(this).find('td .WishPlanGoal').val()),
+                        WishPlanOwned:            $(this).find('td .WishPlanOwned').is(':checked'),
                         WishPlanEnabled:          $(this).find('td .WishPlanEnabled').is(':checked')
                     });
                 });
@@ -1006,6 +1015,7 @@
                         $(`tr[data-wishplan-rowid=${i}] td .WishPlanItem`).val(JSONImport.WishPlanArray[i].WishPlanItem);
                         $(`tr[data-wishplan-rowid=${i}] td .WishPlanType`).val(JSONImport.WishPlanArray[i].WishPlanType);
                         $(`tr[data-wishplan-rowid=${i}] td .WishPlanGoal`).val(JSONImport.WishPlanArray[i].WishPlanGoal);
+                        $(`tr[data-wishplan-rowid=${i}] td .WishPlanOwned`).prop('checked', JSONImport.WishPlanArray[i].WishPlanOwned);
 
                         if (JSONImport.WishPlanArray[i].WishPlanBannerEnd >= CurrentBannerVal) {
                             $(`tr[data-wishplan-rowid=${i}] td .WishPlanBannerEnd`).val(JSONImport.WishPlanArray[i].WishPlanBannerEnd);
