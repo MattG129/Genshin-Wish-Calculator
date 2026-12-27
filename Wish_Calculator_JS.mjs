@@ -17,6 +17,8 @@ const BannerTypes = {
     ChronicledWish:  {value: 3, text: 'Chronicled Wish', BaseFiveStarRate: 0.006, SoftPityIncrement: 0.06, SoftPityThreshold: 72}
 };
 
+let StandardFiveStarCharacters = 8;
+
 function DateAdd(date, days) {
     let NewDate = new Date(date);
     
@@ -186,7 +188,8 @@ function SavingsCalculator(WishConfig) {
 
     let IntertwinedFates = WishConfig.IntertwinedFates;
 
-    // Starglitter is given to players when they pull a character, that they already own, or a weapon. It can be used to purchase intertwined fates.
+    /* Starglitter is given to players when they pull a character, that they already own, or
+    a weapon. It can be used to purchase intertwined fates at a rate of 5 per fate. */
     let Starglitter;
     if (WishConfig.UsingStarglitter) {
         IntertwinedFates += Math.floor(WishConfig.Starglitter / 5);
@@ -415,8 +418,15 @@ function CharacterWishSim(WishConfig, CharacterGoal, MaxWishes) {
                 LostCharacter5050s++;
                 CapturingRadiancePity++;
 
+                /* You get 10 starglitter when pulling a five-star character you already own.
+                After the 7th copy, you'll get 25 starglitter instead. */                        
                 if (WishConfig.UsingStarglitter && (LostCharacter5050s > WishConfig.MissingStandardFiveStarCharacters)){
-                    Wishes -= 2 // You get enough starglitter from five-star cons to make two additional wishes.
+                    if (Math.random() < WishConfig.C6FiveStars/StandardFiveStarCharacters) {
+                        Wishes -= 5
+                    }
+                    else {
+                        Wishes -= 2
+                    };
                 };
             };
 
